@@ -1,0 +1,300 @@
+.reveal-page {
+  --accent: #9a5237;
+  --paper: #fffaf3;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(14px, 4vw, 40px);
+  background: radial-gradient(circle at 23% 15%, #fff9e9 0, transparent 38%),
+    radial-gradient(circle at 82% 88%, #f1cbbd 0, transparent 48%), #f8ebdc;
+}
+
+.reveal-page.is-revealed {
+  --accent: #9e385c;
+  --paper: #fff6f8;
+}
+
+.reveal-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 470px);
+  min-height: min(670px, calc(100svh - 80px));
+  padding: clamp(38px, 7vh, 70px) 20px;
+  border: 1px solid #fff;
+  border-radius: 44% 44% 24px 24px / 14% 14% 24px 24px;
+  background: var(--paper);
+  box-shadow: 0 22px 65px #7b46351f;
+  text-align: center;
+}
+
+.reveal-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10px;
+  content: "";
+  border: 1px solid #d2a69270;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.corner,
+.sparkle {
+  position: absolute;
+  color: var(--accent);
+  pointer-events: none;
+}
+.corner-top {
+  top: 13%;
+  left: 12%;
+  font-size: 1.35rem;
+}
+.corner-bottom {
+  bottom: 6%;
+  right: 9%;
+  font-size: 0.85rem;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.23em;
+}
+
+h1,
+h2,
+.question {
+  margin: 0;
+  word-break: keep-all;
+}
+h1 {
+  font-size: clamp(3rem, 11vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.09em;
+}
+h1 span:not(.reveal-title-text),
+h2 span {
+  color: var(--accent);
+}
+
+.reveal-title-text {
+  font-family: "BithumbGothicOriginal", "Apple SD Gothic Neo", "Malgun Gothic",
+    system-ui, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+}
+.question {
+  margin-top: 13px;
+  font-family: "Nanum Gothic", "나눔고딕", "Apple SD Gothic Neo", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.portrait-stage {
+  position: relative;
+  width: min(82%, 248px);
+  margin: 32px 0 29px;
+}
+
+.portrait-frame {
+  aspect-ratio: 1;
+  padding: 7px;
+  border: 1px solid #d7ae9b;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 12px 24px #a66b4b24;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.portrait-crossfade {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-crossfade img + img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: portrait-crossfade 5s ease-in-out infinite;
+}
+
+.portrait-stage--opening .portrait-crossfade img + img {
+  animation-play-state: paused;
+}
+
+@keyframes portrait-crossfade {
+  0%,
+  30%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  80% {
+    opacity: 1;
+  }
+}
+
+.portrait-stage--ready .portrait-frame {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+.portrait-stage--opening .portrait-frame {
+  animation: opening 720ms ease-in-out both;
+}
+.portrait-stage--revealed .portrait-frame {
+  animation: appear 560ms cubic-bezier(0.19, 1.4, 0.45, 1) both;
+}
+.sparkle-left {
+  top: 23%;
+  left: -9%;
+  font-size: 1.3rem;
+}
+.sparkle-right {
+  bottom: 16%;
+  right: -11%;
+  font-size: 1.85rem;
+}
+
+.reveal-button {
+  min-width: min(100%, 222px);
+  min-height: 56px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 100px;
+  background: #91492f;
+  box-shadow: 0 5px 0 #65301d;
+  color: #fffaf3;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.reveal-button span {
+  margin-left: 0.55em;
+}
+.reveal-button:hover {
+  background: #773721;
+}
+.reveal-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #65301d;
+}
+.reveal-button:focus-visible {
+  outline: 3px solid #633524;
+  outline-offset: 5px;
+}
+.reveal-button[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.result {
+  color: #822d4c;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  letter-spacing: -0.08em;
+  animation: appear 560ms ease both;
+}
+
+.result:focus {
+  outline: none;
+}
+.confetti {
+  position: absolute;
+  inset: 50%;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  background: #dc6590;
+  opacity: 0;
+  animation: scatter 950ms var(--delay) ease-out both;
+}
+
+.confetti i:nth-child(3n) {
+  background: #d99a42;
+}
+.confetti i:nth-child(3n + 1) {
+  background: #aa78bb;
+  border-radius: 50%;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #444;
+}
+
+@keyframes heartbeat {
+  0%,
+  17%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  8% {
+    transform: scale(1.075);
+  }
+  26% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes opening {
+  0%,
+  45% {
+    transform: rotate(-5deg) scale(0.96);
+  }
+  24%,
+  66% {
+    transform: rotate(5deg) scale(1.04);
+  }
+  100% {
+    transform: scale(0.84);
+    opacity: 0.2;
+  }
+}
+
+@keyframes appear {
+  from {
+    transform: translateY(9px) scale(0.87);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scatter {
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
